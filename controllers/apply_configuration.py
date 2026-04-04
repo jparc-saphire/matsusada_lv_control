@@ -1,9 +1,12 @@
 from returns.pipeline import flow
-from returns.result import Success
-from connections import load_network_config, open_connection, send_command
+from returns.pointfree import bind
+from returns.result import Success, Failure, Result
+from connections import load_network_config, open_connection, send_command , close_connection
 
-assert flow(
+result = flow(
     load_network_config(),
-    #lambda configs: map(print(configs.unwarp()), configs),
-    lambda configs: map(open_connection, configs),
-) == True
+    open_connection,
+    close_connection
+    )
+
+print(result)
