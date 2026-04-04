@@ -1,3 +1,8 @@
-host : '192.168.48.36'
-port : 10001
-init_command : "#AL REN \r"
+- lv_module:
+    host : '192.168.48.36'
+    port : 10001
+    init_command : "#0 REN \r"
+- lv_module:
+    host : '192.168.48.37'
+    port : 10001
+    init_command : "#0 REN \r"
